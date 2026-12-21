@@ -1,0 +1,19 @@
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Uploaded product images (demo seed images are kept)
+backend/uploads/products/*
+!backend/uploads/products/.gitkeep
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Local database (auto-created on first run)
+backend/database/*.db
