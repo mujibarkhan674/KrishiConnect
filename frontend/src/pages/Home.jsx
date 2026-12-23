@@ -7,6 +7,12 @@ import {
 import { api } from '../api/client.js'
 import ProductCard from '../components/ProductCard.jsx'
 import Loader from '../components/Loader.jsx'
+import CountUp from '../components/CountUp.jsx'
+
+const MARQUEE = [
+  '🥬 Farm-fresh vegetables', '🍎 Seasonal fruits', '🌾 Bengal rice', '🫘 Pulses & dals',
+  '🌿 Certified organic', '🥛 Pure dairy', '🚚 Free delivery above ₹500', '🤝 Zero middlemen',
+]
 
 const STEPS = [
   { icon: UserPlus, title: 'Register', text: 'Farmers and customers create a free account in under a minute.' },
@@ -49,35 +55,64 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="hero">
+      <section className="hero-x">
+        <span className="blob b1" aria-hidden />
+        <span className="blob b2" aria-hidden />
+        <span className="blob b3" aria-hidden />
         <div className="container py-5">
-          <div className="row">
-            <div className="col-lg-7">
-              <span className="hero-pill mb-4"><Leaf size={16} /> Agriculture & Rural Development</span>
-              <h1 className="mb-3">KRISHICONNECT<br />Fresh from Farm to Your Home</h1>
-              <p className="tagline fs-5 mb-3">"Connecting Farmers, Empowering Rural India."</p>
-              <p className="mb-4 opacity-75 fs-6" style={{ maxWidth: 540 }}>
-                Buy vegetables, fruits, rice, pulses, organic and dairy products directly from verified farmers of
-                West Bengal — fair prices for farmers, fresh food for you.
+          <div className="row align-items-center g-4">
+            <div className="col-lg-7 stagger">
+              <span className="hero-pill mb-4"><span className="dot" /> Live from 6+ farms in West Bengal</span>
+              <h1 className="mb-3">
+                Fresh from the farm,<br />
+                <span className="text-gradient">straight to your home.</span>
+              </h1>
+              <p className="lead-text fs-6 mb-4">
+                Buy vegetables, fruits, rice, pulses, organic and dairy products directly from verified farmers —
+                fair prices for farmers, fresher food for you. <em>"Connecting Farmers, Empowering Rural India."</em>
               </p>
               <form className="hero-search mb-4" onSubmit={onSearch}>
                 <Search size={20} className="ms-3 align-self-center text-muted" />
                 <input placeholder="Search tomatoes, Gobindobhog rice, honey..." value={search} onChange={(e) => setSearch(e.target.value)} />
                 <button className="btn btn-kc">Search</button>
               </form>
-              <div className="d-flex flex-wrap gap-3 mb-5">
+              <div className="d-flex flex-wrap gap-3 mb-4">
                 <Link to="/shop" className="btn btn-accent btn-lg px-4">Shop Now <ArrowRight size={18} className="ms-1" /></Link>
                 <Link to="/register?role=farmer" className="btn btn-outline-light btn-lg px-4">Become a Seller</Link>
               </div>
-              <div className="d-flex gap-5 hero-stat">
-                <div><h3>6+</h3><p>Partner farms</p></div>
-                <div><h3>30+</h3><p>Fresh products</p></div>
-                <div><h3>0%</h3><p>Middlemen</p></div>
+              <div className="hero-stats">
+                <div className="hero-stat-x"><h3><CountUp to={6} suffix="+" /></h3><p>Partner farms</p></div>
+                <div className="hero-stat-x"><h3><CountUp to={30} suffix="+" /></h3><p>Fresh products</p></div>
+                <div className="hero-stat-x"><h3><CountUp to={0} suffix="%" /></h3><p>Middlemen</p></div>
+              </div>
+            </div>
+            <div className="col-lg-5">
+              <div className="orbit" aria-hidden>
+                <div className="ring" />
+                <div className="core">🧺</div>
+                <div className="chip c1"><span className="e">🍅</span>Fresh Tomatoes</div>
+                <div className="chip c2"><span className="e">🥭</span>Himsagar Mango</div>
+                <div className="chip c3"><span className="e">🌾</span>Gobindobhog Rice</div>
+                <div className="chip c4"><span className="e">🍯</span>Sundarbans Honey</div>
               </div>
             </div>
           </div>
         </div>
+        <span className="scroll-cue" aria-hidden />
       </section>
+
+      {/* MARQUEE */}
+      <div className="marquee" aria-hidden>
+        <div className="track">
+          {[0, 1].map((k) => (
+            <div className="d-flex gap-5" key={k}>
+              {MARQUEE.map((m) => (
+                <span className="item" key={m}>{m} <span className="sep">✦</span></span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* CATEGORIES */}
       <section className="section-sm bg-kc-soft">
@@ -105,8 +140,8 @@ export default function Home() {
         <div className="container">
           <div className="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
             <div>
-              <span className="text-uppercase small fw-600" style={{ color: 'var(--kc-accent)', letterSpacing: '.12em' }}>Best sellers</span>
-              <h2 className="mb-0">Featured Products</h2>
+              <span className="eyebrow-x mb-2">🔥 Best sellers</span>
+              <h2 className="mb-0">Featured <span className="text-gradient-dark">Products</span></h2>
             </div>
             <Link to="/shop" className="btn btn-kc-outline">View all products <ArrowRight size={16} /></Link>
           </div>
@@ -125,7 +160,7 @@ export default function Home() {
         <div className="container">
           <div className="section-title">
             <span className="eyebrow">Simple process</span>
-            <h2>How KrishiConnect Works</h2>
+            <h2>How <span className="text-gradient-dark">KrishiConnect</span> Works</h2>
             <p>A transparent, four-step journey from the farmer's field to the customer's kitchen.</p>
           </div>
           <div className="row g-4">

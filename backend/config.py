@@ -1,12 +1,27 @@
 """Application configuration for the KrishiConnect backend."""
 import os
+import secrets
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
+def _secret_key():
+    """KC_SECRET_KEY from the environment, else a random key kept in
+    backend/instance/secret_key so it survives restarts but is never in git."""
+    if os.environ.get("KC_SECRET_KEY"):
+        return os.environ["KC_SECRET_KEY"]
+    path = os.path.join(BASE_DIR, "instance", "secret_key")
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(secrets.token_hex(32))
+    with open(path) as f:
+        return f.read().strip()
+
+
 class Config:
     # Used to sign login tokens. Change it for any real deployment.
-    SECRET_KEY = os.environ.get("KC_SECRET_KEY", "krishiconnect-dev-secret-change-me")
+    SECRET_KEY = _secret_key()
     DATABASE_PATH = os.path.join(BASE_DIR, "database", "krishiconnect.db")
     UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
     PRODUCT_UPLOAD_FOLDER = os.path.join(UPLOAD_FOLDER, "products")

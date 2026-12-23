@@ -5,7 +5,6 @@ __pycache__/
 
 # Node
 frontend/node_modules/
-frontend/dist/
 
 # Uploaded product images (demo seed images are kept)
 backend/uploads/products/*
@@ -17,3 +16,6 @@ backend/uploads/products/*
 
 # Local database (auto-created on first run)
 backend/database/*.db
+
+# Per-server secret key (auto-generated)
+backend/instance/

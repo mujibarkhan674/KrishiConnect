@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BadgeCheck, MapPin, ShoppingCart } from 'lucide-react'
 import { imageUrl, inr } from '../api/client.js'
@@ -6,6 +7,13 @@ import { useCart } from '../context/CartContext.jsx'
 export default function ProductCard({ product }) {
   const { addToCart } = useCart()
   const outOfStock = product.quantity <= 0
+  const [added, setAdded] = useState(false)
+
+  const onAdd = () => {
+    addToCart(product, 1)
+    setAdded(true)
+    setTimeout(() => setAdded(false), 500)
+  }
 
   return (
     <div className="kc-card product-card hover-lift">
@@ -34,10 +42,10 @@ export default function ProductCard({ product }) {
             <span className="small text-muted-kc"> / {product.unit}</span>
           </div>
           <button
-            className="btn btn-kc btn-icon"
+            className={`btn btn-kc btn-icon add-btn ${added ? 'added' : ''}`}
             disabled={outOfStock}
             title="Add to cart"
-            onClick={() => addToCart(product, 1)}
+            onClick={onAdd}
           >
             <ShoppingCart size={16} />
           </button>

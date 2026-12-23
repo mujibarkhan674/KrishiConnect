@@ -3,6 +3,9 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
+import BottomNav from './components/BottomNav.jsx'
+import BackToTop from './components/BackToTop.jsx'
+import useAutoReveal from './hooks/useAutoReveal.js'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
@@ -26,12 +29,15 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  useAutoReveal('main', [pathname])
+
   return (
     <div className="d-flex flex-column min-vh-100">
       <ScrollToTop />
       <Toaster position="top-right" toastOptions={{ style: { borderRadius: '12px', fontSize: '0.92rem' } }} />
       <Navbar />
-      <main className="flex-grow-1">
+      <main className="flex-grow-1 page-enter" key={pathname}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
@@ -48,6 +54,8 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <BackToTop />
+      <BottomNav />
     </div>
   )
 }

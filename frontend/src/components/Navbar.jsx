@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { LayoutDashboard, LogOut, Phone, ShoppingCart, Sprout, Truck, User } from 'lucide-react'
 import toast from 'react-hot-toast'
@@ -8,6 +9,14 @@ export default function Navbar() {
   const { user, logout } = useAuth()
   const { cart } = useCart()
   const navigate = useNavigate()
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const handleLogout = () => {
     logout()
@@ -25,7 +34,7 @@ export default function Navbar() {
           <span><Phone size={14} className="me-1" /> Farmer helpline: 1800-180-1551</span>
         </div>
       </div>
-      <nav className="navbar navbar-expand-lg kc-navbar py-2">
+      <nav className={`navbar navbar-expand-lg kc-navbar py-2 ${scrolled ? 'scrolled' : ''}`}>
         <div className="container">
           <Link className="navbar-brand kc-brand d-flex align-items-center gap-2" to="/" onClick={closeMenu}>
             <img src="/logo.svg" alt="" width="36" height="36" />

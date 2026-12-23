@@ -1,0 +1,10 @@
+{
+  "appId": "com.mujibarkhan.krishiconnect",
+  "appName": "KrishiConnect",
+  "webDir": "www",
+  "server": {
+    "url": "https://REPLACE_WITH_USERNAME.pythonanywhere.com",
+    "cleartext": false
+  },
+  "android": { "allowMixedContent": false }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KrishiConnect</string>
+    <string name="title_activity_main">KrishiConnect</string>
+    <string name="package_name">com.mujibarkhan.krishiconnect</string>
+    <string name="custom_url_scheme">com.mujibarkhan.krishiconnect</string>
+</resources>
